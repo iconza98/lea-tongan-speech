@@ -5,7 +5,7 @@ probe_zonos2.py — ZONOS2 zero-shot probe over a Tongan gold-set (the Tier-0 go
 Synthesizes every item in a gold-set with ZONOS2 (byte-level, no phonemizer), voice-cloned from one
 native reference clip, and writes samples/<slug>.wav + a zip for a listening review. A native speaker
 then scores the output against each item's IPA target. This is the decision point: if zero-shot can't
-approximate Tongan (especially the ʻokina glottal stop and macron vowel length), no fine-tune dataset
+approximate Tongan (especially the fakauʻa glottal stop and macron vowel length), no fine-tune dataset
 is worth building yet.
 
 ────────────────────────────────────────────────────────────────────────────────────────────
@@ -114,7 +114,7 @@ def main() -> int:
     base = args.zip[:-4] if args.zip.endswith(".zip") else args.zip
     shutil.make_archive(base, "zip", args.out)
     print(f"\n✅ Wrote {len(items)} clips to {os.path.relpath(args.out)}/ and zipped → {base}.zip")
-    print("Next: have a native speaker score each clip against its IPA target (ʻokina + macron first).")
+    print("Next: have a native speaker score each clip against its IPA target (fakauʻa + macron first).")
     return 0
 
 

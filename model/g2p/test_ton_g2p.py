@@ -7,7 +7,7 @@ failure) AND is discoverable by pytest (the `test_*` functions assert).
 
 Three layers:
 
-  1. INLINE HARD GATES (self-contained, always run) — every ʻokina word must emit /ʔ/ and every
+  1. INLINE HARD GATES (self-contained, always run) — every fakauʻa word must emit /ʔ/ and every
      macron word must emit a long vowel /Vː/. This is exactly what the Māori-proxy phonemizer
      failed, so it is the gate that matters, and it uses only our own hand-authored words.
   2. CONNECTED-SPEECH REGRESSION (self-contained, always run) — definitive-accent (toloi) fixtures
@@ -41,7 +41,7 @@ DEFINITIVE_FIXTURES = [
     ("māfaná", "maːfaˈnaː"),   # the warm (time)
     ("fonuá", "fonuˈaː"),      # the country  — cf. citation fonua → foˈnua
     ("sipotí", "sipoˈtiː"),    # the sport
-    ("lavameʻá", "lavameˈʔaː"),# the success  — accent after ʻokina syllable
+    ("lavameʻá", "lavameˈʔaː"),# the success  — accent after fakauʻa syllable
     ("kulií", "kuˈliː"),       # doubled-vowel spelling of kulī + acute
 ]
 # Un-accented citation forms that MUST be untouched by the definitive-accent logic.
@@ -60,14 +60,14 @@ def pct(a: int, b: int) -> str:
 # ─── Layer 1 ──────────────────────────────────────────────────────────────────
 def check_inline_gates() -> bool:
     print("─" * 72)
-    print("Inline hard gates (ʻokina → /ʔ/, macron → /Vː/)")
+    print("Inline hard gates (fakauʻa → /ʔ/, macron → /Vː/)")
     print("─" * 72)
     ok = True
     for w in OKINA_WORDS:
         got = g2p(w)
         good = "ʔ" in got
         ok = ok and good
-        print(f"  {'✓' if good else '✗'} ʻokina  {w:<12} g2p={got}")
+        print(f"  {'✓' if good else '✗'} fakauʻa  {w:<12} g2p={got}")
     for w in MACRON_WORDS:
         got = g2p(w)
         good = LENGTH in got
@@ -134,7 +134,7 @@ def check_ucla_regression() -> bool | None:
             macron_ok += LENGTH in got
     print("\n" + "─" * 72)
     print("UCLA archive regression (reference-only)")
-    print(f"  ʻOKINA → /ʔ/ : {okina_ok}/{okina_total} ({pct(okina_ok, okina_total)})")
+    print(f"  FAKAUʻA → /ʔ/ : {okina_ok}/{okina_total} ({pct(okina_ok, okina_total)})")
     print(f"  MACRON → /Vː/: {macron_ok}/{macron_total} ({pct(macron_ok, macron_total)})")
     gate_ok = okina_ok == okina_total and macron_ok == macron_total
     print(("✅ UCLA GATES PASSED" if gate_ok else "❌ UCLA GATE FAILED"))

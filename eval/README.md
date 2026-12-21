@@ -4,7 +4,7 @@ Evaluation harness → versioned scorecards for the leaderboard.
 
 ## Runnable now
 
-- `metrics.py` — `g2p_coverage(words)` computes ʻokina → /ʔ/ and macron → /Vː/ coverage using the
+- `metrics.py` — `g2p_coverage(words)` computes fakauʻa → /ʔ/ and macron → /Vː/ coverage using the
   ported [`../model/g2p`](../model/g2p). This is the feature mainstream phonemizers drop.
 - `run.py` — assembles a scorecard JSON. Fills G2P coverage today; leaves audio metrics null.
 
