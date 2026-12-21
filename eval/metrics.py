@@ -15,7 +15,7 @@ MACRONS = set("āēīōū")
 
 
 def g2p_coverage(words: list[str]) -> dict:
-    """Fraction of ʻokina words that emit /ʔ/ and macron words that emit /Vː/ — the phonemic features
+    """Fraction of fakauʻa words that emit /ʔ/ and macron words that emit /Vː/ — the phonemic features
     that mainstream phonemizers drop. A property of the G2P over a given word/transcript list."""
     okina_total = okina_ok = macron_total = macron_ok = 0
     for w in words:

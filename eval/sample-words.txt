@@ -1,4 +1,4 @@
-# Sample Tongan words for the G2P-coverage metric (ʻokina + macron cases).
+# Sample Tongan words for the G2P-coverage metric (fakauʻa + macron cases).
 # Replace/extend with real corpus transcripts once the dataset has clips.
 ʻufi
 ʻako

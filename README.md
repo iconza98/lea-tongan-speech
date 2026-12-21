@@ -18,7 +18,7 @@ and that single corpus trains a **family of three models**:
 | **Speech-to-text (STT/ASR)** | fine-tunes **Whisper** (MIT) | Turns spoken Tongan into written Tongan. *(Planned — later phase.)* |
 | **Tongan → English translation** | — | Translates Tongan into English. |
 
-A separate **G2P** (grapheme-to-phoneme, ʻokina/macron-aware) component supports evaluation
+A separate **G2P** (grapheme-to-phoneme, fakauʻa/macron-aware) component supports evaluation
 coverage; it is rule-based tooling, **not** trained on the voice data. Both base models were
 chosen because their licenses permit commercial fine-tuning and redistribution, so your
 contributed voice trains models the community can actually use.
@@ -52,7 +52,7 @@ functions/  Backend — audio accept + transcode + human moderation gate (own Fi
 model/
   tts/      ZONOS2 fine-tune + serving (Modal)
   stt/      Whisper fine-tune (later)
-  g2p/      Tongan grapheme-to-phoneme (ʻokina/macron aware)
+  g2p/      Tongan grapheme-to-phoneme (fakauʻa/macron aware)
 eval/       Automated harness — CER (via Whisper) · speaker similarity · G2P coverage → scorecards
 data/       Corpus schema + fetch scripts for eval gold-sets (NO audio committed)
 docs/       Design, consent, corpus schema, ADRs

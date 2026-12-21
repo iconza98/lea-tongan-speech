@@ -7,7 +7,7 @@ eSpeak-ng has no Tongan.
 ## Tier-0 gate — the ZONOS2 zero-shot probe (do this first)
 
 `probe_zonos2.py` is the **go/no-go**: voice-clone one native clip, synthesize a Tongan gold-set with
-ZONOS2 zero-shot, and have a native speaker score the output (especially the ʻokina glottal stop and
+ZONOS2 zero-shot, and have a native speaker score the output (especially the fakauʻa glottal stop and
 macron vowel length). If zero-shot can't approximate Tongan, no fine-tune dataset is worth building yet.
 
 ```bash

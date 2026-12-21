@@ -49,7 +49,7 @@
       const rows = docs.map((d) => decodeFields(d.fields)).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
       el.innerHTML =
         '<div class="tblwrap"><table class="tbl"><thead><tr>' +
-        "<th>Model</th><th>Date</th><th>ʻokina</th><th>macron</th><th>CER</th><th>Sim</th><th>MOS</th>" +
+        "<th>Model</th><th>Date</th><th>fakauʻa</th><th>macron</th><th>CER</th><th>Sim</th><th>MOS</th>" +
         "</tr></thead><tbody>" +
         rows.map((r) => {
           const g = (r.metrics && r.metrics.g2p_coverage) || {};

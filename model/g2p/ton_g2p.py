@@ -4,7 +4,7 @@ ton_g2p.py — a small, dependency-free grapheme-to-phoneme (G2P) converter for 
 
 WHY THIS EXISTS
     A zero-shot TTS probe that phonemized Tongan through a Māori proxy scored 2/12, with EVERY
-    ʻokina (glottal-stop) word failing — Māori has no phonemic /ʔ/. Tongan orthography is
+    fakauʻa (glottal-stop) word failing — Māori has no phonemic /ʔ/. Tongan orthography is
     near-perfectly phonemic, so a correct G2P is ~a page of code, not a research problem.
 
 DUAL USE
@@ -14,7 +14,7 @@ DUAL USE
        no Tongan), `g2p()` replaces the broken Māori proxy.
 
 TONGAN PHONOLOGY ENCODED HERE
-    Consonants (12): p t k ʔ f v s h m n ŋ l   (digraph "ng" → ŋ; ʻokina U+02BB → ʔ)
+    Consonants (12): p t k ʔ f v s h m n ŋ l   (digraph "ng" → ŋ; fakauʻa U+02BB → ʔ)
     Vowels (5): a e i o u, each short or long (macron ā ē ī ō ū → long Vː)
     Stress: primary stress falls on the PENULTIMATE MORA (a long vowel = 2 morae), e.g.
         fale→ˈfale, kumā→kuˈmaː, mālohi→maːˈlohi, kikī→kiˈkiː, ʻufi→ˈʔufi.
@@ -37,7 +37,7 @@ import re
 import sys
 import unicodedata
 
-OKINA = "ʻ"  # ʻ MODIFIER LETTER TURNED COMMA — the canonical ʻokina
+OKINA = "ʻ"  # ʻ MODIFIER LETTER TURNED COMMA — the canonical fakauʻa (the constant keeps its old name; "ʻokina" is the Hawaiian term)
 LENGTH = "ː"  # ː
 STRESS = "ˈ"  # ˈ
 
@@ -129,7 +129,7 @@ def _g2p_word(word: str) -> str:
 
 
 def g2p(text: str) -> str:
-    """Convert Tongan orthography (canonical U+02BB ʻokina + macron/acute vowels) to phonemic IPA."""
+    """Convert Tongan orthography (canonical U+02BB fakauʻa + macron/acute vowels) to phonemic IPA."""
     text = unicodedata.normalize("NFC", text).lower()
     return " ".join(_g2p_word(w) for w in text.split())
 
